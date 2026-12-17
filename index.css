@@ -242,8 +242,8 @@ img {
 
 .gallop {
     display: block;
-    width: min(132%, 100vw - 32px);
-    margin: 0 0 clamp(24px, 4vw, 48px) 50%;
+    width: min(100%, 540px);
+    margin: 0 0 24px 50%;
     transform: translateX(-50%);
     background: transparent;
     border: 0;
@@ -262,6 +262,45 @@ img {
 
 .home header {
     margin-bottom: 24px;
+}
+
+.intro {
+    margin-top: 8px;
+    color: var(--description-color);
+    font-size: 16px;
+}
+
+.contact-links,
+.footer-links,
+.resume-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.contact-links {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.footer-links {
+    margin-top: 12px;
+}
+
+:is(.contact-links, .footer-links) a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.about-content p + p {
+    margin-top: 18px;
+}
+
+@media (max-width: 480px) {
+    .home { padding-top: 24px; }
+    .home .gallop { width: min(84%, 300px); }
+    :is(.site-nav, .home-nav) { column-gap: 12px; font-size: 16px; }
+    .theme-toggle { font-size: 13px; padding-inline: 10px; }
 }
 
 nav a:hover {
