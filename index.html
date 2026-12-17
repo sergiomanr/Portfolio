@@ -1,21 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sergio Manrique</title>
     <link rel="icon" type="image/png" href="./Photos/Logo_portfolio.png">
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="index.css">
 </head>
-<body>
+<body class="home">
+    <button class="gallop" type="button" aria-label="Play Sallie Gardner at a Gallop">
+        <video width="1200" height="700" muted loop playsinline preload="auto"
+               poster="Photos/gallop.webp" src="Photos/gallop.mp4" aria-hidden="true"></video>
+    </button>
+    <script>
+        const control = document.querySelector('.gallop');
+        const film = control.querySelector('video');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+        function playFilm() {
+            film.play().catch(() => {
+                // Autoplay may require a tap in power-saving mode.
+            });
+        }
+
+        function followMotionPreference() {
+            if (reducedMotion.matches) film.pause();
+            else playFilm();
+        }
+
+        control.addEventListener('click', () => film.paused ? playFilm() : film.pause());
+        film.addEventListener('play', () => control.setAttribute('aria-label', 'Pause Sallie Gardner at a Gallop'));
+        film.addEventListener('pause', () => control.setAttribute('aria-label', 'Play Sallie Gardner at a Gallop'));
+        reducedMotion.addEventListener('change', followMotionPreference);
+        followMotionPreference();
+    </script>
     <header>
         <h1>Sergio Manrique</h1>
         <p>Python developer</p>
     </header>
 
-    <nav>
+    <nav class="home-nav">
         <a href="index.html">Work</a>
         <a href="about.html">About Me</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+            <svg class="theme-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+            <svg class="theme-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+            </svg>
+            <span>Light mode</span>
+        </button>
     </nav>
 
     <main>

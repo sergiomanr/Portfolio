@@ -192,3 +192,120 @@ img {
     margin-top: 20px;
     font-weight: 600;
 }
+
+.home {
+    --bg-color: #0c0c09;
+    --text-color: #f3efe6;
+    --link-color: #f3efe6;
+    --rule: #373632;
+    --hover-color: #191916;
+    --description-color: #d3cfc6;
+    --muted-color: #aca99f;
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] .home {
+    --bg-color: #f3f3f6;
+    --text-color: #0c1019;
+    --link-color: #0c1019;
+    --rule: #c8c9cd;
+    --hover-color: #e6e6e9;
+    --description-color: #2c3039;
+    --muted-color: #535660;
+    color-scheme: light;
+}
+
+.gallop {
+    display: block;
+    width: min(132%, 100vw - 32px);
+    margin: 0 0 clamp(24px, 4vw, 48px) 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.gallop video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+:root[data-theme="light"] .home .gallop video {
+    filter: invert(1);
+}
+
+.home header {
+    margin-bottom: 24px;
+}
+
+.home :is(h2, .project, .footer) {
+    border-color: var(--rule);
+}
+
+.home .project:hover {
+    background-color: var(--hover-color);
+}
+
+.home .project-description {
+    color: var(--description-color);
+}
+
+.home :is(.tech-stack, .footer) {
+    color: var(--muted-color);
+}
+
+.home .github-btn {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.home nav a:hover {
+    text-decoration: underline;
+}
+
+.home-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.home-nav a {
+    margin-right: 0;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    margin-left: auto;
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    color: var(--text-color);
+    background: var(--bg-color);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--hover-color);
+}
+
+.home :is(.theme-toggle, .gallop):focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 4px;
+}
+
+.theme-moon,
+:root[data-theme="light"] .theme-sun {
+    display: none;
+}
+
+:root[data-theme="light"] .theme-moon {
+    display: block;
+}
