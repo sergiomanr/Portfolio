@@ -110,6 +110,25 @@ const el = {
   canvas: document.getElementById('simCanvas')
 };
 
+const scenePalette = {};
+function updateScenePalette() {
+  const styles = getComputedStyle(document.documentElement);
+  for (const [name, property] of Object.entries({
+    background: '--simulation-bg',
+    grid: '--simulation-grid',
+    track: '--simulation-track',
+    limit: '--simulation-limit',
+    cart: '--simulation-cart',
+    red: '--score-color',
+    blue: '--high-score-color',
+    orange: '--simulation-orange'
+  })) {
+    scenePalette[name] = styles.getPropertyValue(property).trim();
+  }
+}
+updateScenePalette();
+window.addEventListener('themechange', updateScenePalette);
+
 // Physics Accelerations
 function computeAccelerations(q, qd, force) {
   let result;
@@ -308,11 +327,11 @@ function drawScene() {
   state.originY = h / 2 + 60;
   
   // Background
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = scenePalette.background;
   ctx.fillRect(0, 0, w, h);
   
   // Subtle grid
-  ctx.strokeStyle = '#f1f3f5';
+  ctx.strokeStyle = scenePalette.grid;
   ctx.lineWidth = 1;
   const gridSpace = 40;
   for (let x = 0; x < w; x += gridSpace) {
@@ -323,7 +342,7 @@ function drawScene() {
   }
   
   // Track
-  ctx.strokeStyle = '#e2e8f0';
+  ctx.strokeStyle = scenePalette.track;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(state.originX - 12 * state.scale, state.originY);
@@ -331,7 +350,7 @@ function drawScene() {
   ctx.stroke();
   
   // Limits
-  ctx.strokeStyle = '#fee2e2';
+  ctx.strokeStyle = scenePalette.limit;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(state.originX - 12 * state.scale, 0);
@@ -369,13 +388,13 @@ function drawScene() {
   // Draw Cart
   const cartW = 0.35 * state.scale;
   const cartH = 0.15 * state.scale;
-  ctx.fillStyle = '#2d3748';
+  ctx.fillStyle = scenePalette.cart;
   ctx.beginPath();
   ctx.roundRect(cartPos.x - cartW/2, cartPos.y - cartH/2, cartW, cartH, 3);
   ctx.fill();
   
   // Draw Links
-  const linkColors = ['#e53e3e', '#3182ce', '#dd6b20'];
+  const linkColors = [scenePalette.red, scenePalette.blue, scenePalette.orange];
   for (let i = 1; i <= state.N; i++) {
     const p1 = joints[i-1];
     const p2 = joints[i];
@@ -389,8 +408,8 @@ function drawScene() {
   }
   
   // Draw Hinge circles
-  ctx.fillStyle = '#ffffff';
-  ctx.strokeStyle = '#2d3748';
+  ctx.fillStyle = scenePalette.background;
+  ctx.strokeStyle = scenePalette.cart;
   ctx.lineWidth = 2;
   for (let i = 0; i < joints.length; i++) {
     const p = joints[i];

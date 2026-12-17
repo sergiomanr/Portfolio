@@ -1,24 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RL Pendulum Control | Sergio Manrique</title>
     <link rel="icon" type="image/png" href="./Photos/Logo_portfolio.png">
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="index.css">
     <style>
+        .controls-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @media (max-width: 540px) {
+            .controls-grid { grid-template-columns: 1fr; }
+        }
         .controls-grid button {
             transition: all 0.15s ease;
         }
         .controls-grid button.active {
-            background-color: #000 !important;
-            color: #fff !important;
-            border-color: #000 !important;
+            background-color: var(--text-color) !important;
+            color: var(--bg-color) !important;
+            border-color: var(--text-color) !important;
         }
         .controls-grid button:not(.active) {
-            background-color: #fff !important;
-            color: #333 !important;
-            border-color: #ccc !important;
+            background-color: var(--bg-color) !important;
+            color: var(--text-color) !important;
+            border-color: var(--control-border) !important;
         }
         .controls-grid button:hover {
             opacity: 0.85;
@@ -28,8 +35,7 @@
             width: 100%;
             height: 4px;
             border-radius: 2px;
-            background: #e2e8f0;
-            outline: none;
+            background: var(--rule);
             cursor: pointer;
             margin: 6px 0;
         }
@@ -38,18 +44,18 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background: #000;
+            background: var(--text-color);
             transition: transform 0.1s ease;
         }
         input[type="range"]::-webkit-slider-thumb:hover {
             transform: scale(1.2);
         }
         select {
-            outline: none;
+            color: var(--text-color);
         }
         kbd {
-            background: #f1f3f5;
-            border: 1px solid #ccc;
+            background: var(--hover-color);
+            border: 1px solid var(--control-border);
             border-radius: 3px;
             padding: 1px 4px;
             font-size: 11px;
@@ -63,7 +69,7 @@
         <p>Deep RL · Multi-Link Swing-up & Balancing · Live Browser Inference</p>
     </header>
 
-    <nav>
+    <nav class="site-nav">
         <a href="index.html">Work</a>
         <a href="about.html">About Me</a>
     </nav>
@@ -83,25 +89,25 @@
                 
                 <!-- Simulator Widget -->
                 <div class="interactive-demo" style="max-width: 100%; margin: 0 auto;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #333;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-color);">
                         <div>
-                            Score: <span id="scoreVal" style="font-family: monospace; font-size: 15px; color: #e53e3e; margin-right: 15px;">0.0</span>
-                            High Score: <span id="highScoreVal" style="font-family: monospace; font-size: 15px; color: #3182ce;">0.0</span>
+                            Score: <span id="scoreVal" style="font-family: monospace; font-size: 15px; color: var(--score-color); margin-right: 15px;">0.0</span>
+                            High Score: <span id="highScoreVal" style="font-family: monospace; font-size: 15px; color: var(--high-score-color);">0.0</span>
                         </div>
                         <div>
-                            Steps: <span id="stepsVal" style="font-family: monospace; font-weight: normal; color: #666;">0</span>
+                            Steps: <span id="stepsVal" style="font-family: monospace; font-weight: normal; color: var(--muted-color);">0</span>
                         </div>
                     </div>
 
-                    <div class="canvas-wrapper" style="position: relative; border: 1px solid #eee; border-radius: 6px; overflow: hidden; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                        <canvas id="simCanvas" style="display: block; width: 100%; height: 500px; background-color: #fff;"></canvas>
+                    <div class="canvas-wrapper" style="position: relative; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                        <canvas id="simCanvas" style="display: block; width: 100%; height: 500px; background-color: var(--simulation-bg);"></canvas>
                     </div>
 
-                    <div class="controls-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; align-items: end;">
+                    <div class="controls-grid" style="display: grid; gap: 15px; margin-bottom: 20px; align-items: end;">
                         <!-- Column 1: Pendulum selector -->
                         <div style="display: flex; flex-direction: column; gap: 6px;">
-                            <label style="font-size: 13px; font-weight: 600; color: #444;">Pendulum System</label>
-                            <select id="modelSelect" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; width: 100%; background-color: #fff;">
+                            <label style="font-size: 13px; font-weight: 600; color: var(--description-color);">Pendulum System</label>
+                            <select id="modelSelect" style="padding: 6px; border: 1px solid var(--control-border); border-radius: 4px; font-size: 13px; width: 100%; background-color: var(--simulation-bg);">
                                 <option value="2pend">Double Pendulum (2 Joints)</option>
                                 <option value="3pend" selected>Triple Pendulum (3 Joints)</option>
                                 <option value="4pend" hidden>Quadruple Pendulum (4 Joints) [Manual]</option>
@@ -110,8 +116,8 @@
 
                         <!-- Column 2: Playback controls -->
                         <div style="display: flex; gap: 8px;">
-                            <button id="btnPlayPause" style="flex: 2; padding: 7px 10px; border: 1px solid #000; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; background: #fff;">Pause</button>
-                            <button id="btnReset" style="flex: 1; padding: 7px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; background: #fff;">Reset</button>
+                            <button id="btnPlayPause" style="flex: 2; padding: 7px 10px; border: 1px solid var(--text-color); border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; background: var(--simulation-bg);">Pause</button>
+                            <button id="btnReset" style="flex: 1; padding: 7px 10px; border: 1px solid var(--control-border); border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; background: var(--simulation-bg);">Reset</button>
                         </div>
                     </div>
 

@@ -2,6 +2,19 @@
     --bg-color: #ffffff;
     --text-color: #000000;
     --link-color: #0000ff;
+    --rule: #eee;
+    --hover-color: #f5f5f5;
+    --description-color: #444;
+    --muted-color: #666;
+    --control-border: #b0b0b5;
+    --score-color: #b53232;
+    --high-score-color: #2166a5;
+    --simulation-bg: #ffffff;
+    --simulation-grid: #f1f3f5;
+    --simulation-track: #9298a0;
+    --simulation-limit: #f0c4c4;
+    --simulation-cart: #2d3748;
+    --simulation-orange: #ad4d0c;
     --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
@@ -60,14 +73,14 @@ h2 {
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 20px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--rule);
     padding-bottom: 5px;
 }
 
 .project {
     margin-bottom: 40px;
     padding: 20px;
-    border: 1px solid #eee;
+    border: 1px solid var(--rule);
     transition: background-color 0.3s ease;
     position: relative;
     cursor: pointer;
@@ -77,7 +90,7 @@ h2 {
 }
 
 .project:hover {
-    background-color: #f5f5f5;
+    background-color: var(--hover-color);
 }
 
 .project-card-link {
@@ -105,21 +118,21 @@ h2 {
 }
 
 .project-description {
-    color: #444;
+    color: var(--description-color);
     display: block;
     margin-bottom: 15px;
 }
 
 .tech-stack {
     font-size: 14px;
-    color: #888;
+    color: var(--muted-color);
 }
 
 .github-btn {
     display: inline-block;
     padding: 8px 16px;
-    background-color: #000;
-    color: #fff;
+    background-color: var(--text-color);
+    color: var(--bg-color);
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
@@ -134,10 +147,10 @@ h2 {
 }
 
 .project-image {
-    max-width: 620px;
+    max-width: min(100%, 620px);
     height: auto;
     margin: 30px 0;
-    border: 1px solid #eee;
+    border: 1px solid var(--rule);
 }
 
 .gallery {
@@ -151,7 +164,7 @@ h2 {
     width: 100%;
     height: 150px;
     object-fit: cover;
-    border: 1px solid #eee;
+    border: 1px solid var(--rule);
     cursor: pointer;
     transition: transform 0.2s ease;
 }
@@ -163,8 +176,8 @@ h2 {
 .footer {
     margin-top: 80px;
     font-size: 14px;
-    color: #888;
-    border-top: 1px solid #eee;
+    color: var(--muted-color);
+    border-top: 1px solid var(--rule);
     padding-top: 20px;
 }
 
@@ -193,7 +206,8 @@ img {
     font-weight: 600;
 }
 
-.home {
+:root[data-theme="dark"],
+:root:not([data-theme]) .home {
     --bg-color: #0c0c09;
     --text-color: #f3efe6;
     --link-color: #f3efe6;
@@ -201,10 +215,19 @@ img {
     --hover-color: #191916;
     --description-color: #d3cfc6;
     --muted-color: #aca99f;
+    --control-border: #73736a;
+    --score-color: #ff8585;
+    --high-score-color: #7abbff;
+    --simulation-bg: #11110e;
+    --simulation-grid: #262621;
+    --simulation-track: #73736a;
+    --simulation-limit: #5e3434;
+    --simulation-cart: #c7c7bc;
+    --simulation-orange: #f9ac66;
     color-scheme: dark;
 }
 
-:root[data-theme="light"] .home {
+:root[data-theme="light"] {
     --bg-color: #f3f3f6;
     --text-color: #0c1019;
     --link-color: #0c1019;
@@ -212,6 +235,8 @@ img {
     --hover-color: #e6e6e9;
     --description-color: #2c3039;
     --muted-color: #535660;
+    --simulation-bg: #f3f3f6;
+    --simulation-grid: #e3e3e7;
     color-scheme: light;
 }
 
@@ -239,38 +264,20 @@ img {
     margin-bottom: 24px;
 }
 
-.home :is(h2, .project, .footer) {
-    border-color: var(--rule);
-}
-
-.home .project:hover {
-    background-color: var(--hover-color);
-}
-
-.home .project-description {
-    color: var(--description-color);
-}
-
-.home :is(.tech-stack, .footer) {
-    color: var(--muted-color);
-}
-
-.home .github-btn {
-    background: var(--text-color);
-    color: var(--bg-color);
-}
-
-.home nav a:hover {
+nav a:hover {
     text-decoration: underline;
 }
 
+.site-nav,
 .home-nav {
     display: flex;
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
+    min-height: 44px;
 }
 
+.site-nav a,
 .home-nav a {
     margin-right: 0;
 }
@@ -296,7 +303,7 @@ img {
     background: var(--hover-color);
 }
 
-.home :is(.theme-toggle, .gallop):focus-visible {
+:is(a, button, select, input):focus-visible {
     outline: 2px solid var(--text-color);
     outline-offset: 4px;
 }
@@ -308,4 +315,9 @@ img {
 
 :root[data-theme="light"] .theme-moon {
     display: block;
+}
+
+.about-content a:not(.github-btn) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
