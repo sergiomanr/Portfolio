@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autoresearcher | Sergio Manrique</title>
-    <link rel="icon" type="image/png" href="./Fotos_Calle/Logo_portfolio.png">
+    <link rel="icon" type="image/png" href="./Photos/Logo_portfolio.png">
     <script src="theme.js"></script>
     <link rel="stylesheet" href="index.css">
 </head>
@@ -25,7 +25,7 @@
             <h2>Project Overview</h2>
             <div class="about-content">
                 <p>
-                    Inspired by <a href="https://x.com/karpathy/status/2031137476438548874?lang=en">Karpathy's autoresearch</a>, this project applies AI agents to the complex task of feature engineering for machine learning. Specifically, it was used to compete in a Kaggle-in-class competition focused on predicting house prices in the Ames Housing Dataset.
+                    Inspired by <a href="https://x.com/karpathy/status/2031137476438548874?lang=en">Karpathy's autoresearch</a>, this project uses AI agents to automate feature engineering for machine learning. It was used in an in-class Kaggle competition on house price prediction with the Ames Housing Dataset.
                 </p>
 
                 <img src="./Photos/Figure_1.png" alt="Autoresearcher Progress Graph" class="project-image">
@@ -36,15 +36,15 @@
                     <li>Automated the discovery of complex interactions like "Age-Adjusted Foundation Premium" and "Roof-Exterior Premium".</li>
                 </ul>
 
-                <h3 style="margin-top: 20px;">How it Works</h3>
+                <h3 style="margin-top: 20px;">How It Works</h3>
                 <p>
-                    The system uses an LLM-based agent (leveraging Aider) to analyze the current model performance, propose new feature engineering ideas, implement them in the preprocessing pipeline, and validate the results through cross-validation. This "loop" allows for rapid experimentation and discovery of features that a human might overlook.
+                    The system uses an LLM-based agent with Aider to analyse model performance, propose new features, implement them in the preprocessing pipeline and evaluate the results through cross-validation. This process supports rapid experimentation and can reveal useful features that a human might overlook.
                 </p>
                 <h3 style="margin-top: 30px;">Technical Stack</h3>
                 <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>Autonomous agent:</strong> AiderChat ran independently for several hours without human intervention.</li>
-                    <li><strong>ChatGPT API:</strong> OpenAI o3-mini was used to make the changes to the code.</li>
-                    <li><strong>Code validation:</strong> Each proposed change was evaluated by training an AutoGluon model for five minutes. Changes that improved RMSE were kept, and the others were discarded.</li>
+                    <li><strong>AiderChat</strong> ran independently for several hours without human intervention.</li>
+                    <li><strong>OpenAI o3-mini</strong> generated code changes through the OpenAI API.</li>
+                    <li><strong>Code validation</strong> involved training an AutoGluon model for five minutes after each proposed change. Changes that improved RMSE were kept, and the others were discarded.</li>
                 </ul>
 
                 <div style="margin-top: 30px;">

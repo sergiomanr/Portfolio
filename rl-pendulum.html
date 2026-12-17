@@ -80,10 +80,10 @@
             <h2>Project Overview</h2>
             <div class="about-content">
                 <p>
-                    This project features the real-time deployment of deep reinforcement learning agents capable of solving highly non-linear control tasks: swinging up and stabilizing multi-link pendulums on an unactuated cart. All inference runs entirely client-side in the browser using a hand-rolled neural network runtime.
+                    This project runs deep reinforcement learning agents in real time to swing up and stabilise multi-link pendulums mounted on a cart. All inference runs in the browser using a custom JavaScript neural network runtime.
                 </p>
                 <p>
-                    <strong>Ongoing Research:</strong> Training is currently active on a quadruple pendulum (4-link) controller. The four-link system presents an order-of-magnitude increase in chaotic coupling and state-space complexity compared to the triple pendulum, and stabilizing it remains an open challenge.
+                    A <strong>four-link pendulum controller</strong> is currently in training. Stabilising this more complex system remains an open challenge.
                 </p>
 
                 <h3 style="margin-top: 30px; margin-bottom: 15px;">Interactive Simulation</h3>
@@ -126,12 +126,12 @@
 
                 <h3 style="margin-top: 30px;">How the Model Works</h3>
                 <p>
-                    At each 20 ms step the agent observes cart position/velocity and the relative angle and angular velocity of every link, then outputs a single continuous force applied to the cart (±20 N). A minGRU recurrent layer gives the network memory across timesteps, which is essential for building swing-up momentum before balancing becomes possible.
+                    At each 20 ms step, the agent observes the cart's position and velocity, together with the relative angle and angular velocity of every link. It then outputs a continuous force applied to the cart (±20 N). A minGRU recurrent layer gives the network memory across time steps to help build swing-up momentum before balancing.
                 </p>
 
                 <h3 style="margin-top: 30px;">Technical Stack</h3>
                 <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>PPO + minGRU:</strong> Trained with Proximal Policy Optimization using a recurrent minGRU actor-critic. The value network shares the recurrent trunk with the policy; advantages are computed via GAE(λ) with a clipped surrogate objective. The environment runs in MuJoCo with a continuous action space and shaped cosine reward per link.</li>
+                    <li>The policy was trained with <strong>Proximal Policy Optimization (PPO)</strong> and a recurrent minGRU actor-critic. The value network shares the recurrent trunk with the policy. Training uses GAE(λ) advantage estimates and a clipped surrogate objective. The training environment runs in MuJoCo with a continuous action space and a shaped cosine reward for each link.</li>
                 </ul>
 
                 <div style="margin-top: 30px;">
