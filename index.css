@@ -360,3 +360,133 @@ nav a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+.featured-project {
+    margin-bottom: 24px;
+}
+
+.featured-project .project-title,
+.project-compact .project-title {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.featured-project .project-description {
+    margin-bottom: 10px;
+}
+
+.project-result {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.project-action {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.project-code {
+    position: relative;
+    z-index: 2;
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+.project-code:hover {
+    color: var(--text-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.project-compact {
+    margin-bottom: 0;
+    padding: 18px 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.project-compact .project-card-link {
+    margin-bottom: 8px;
+}
+
+.project-compact .project-description {
+    margin-bottom: 0;
+    font-size: 16px;
+}
+
+.project-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 20px;
+    padding: 20px 0;
+    margin: 24px 0;
+    border-block: 1px solid var(--rule);
+}
+
+.project-facts dt {
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+.project-facts dd {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.project-facts dd span {
+    display: inline-block;
+}
+
+.case-study h2:not(:first-child) {
+    margin-top: 32px;
+}
+
+.case-study > p + p,
+.case-study li + li {
+    margin-top: 12px;
+}
+
+.case-study ul {
+    padding-left: 22px;
+}
+
+.case-note {
+    padding-left: 16px;
+    margin-top: 16px;
+    border-left: 2px solid var(--control-border);
+    font-size: 16px;
+    color: var(--description-color);
+}
+
+.case-figure {
+    margin-block: 24px;
+}
+
+.case-figure .project-image {
+    margin: 0 0 8px;
+}
+
+.case-figure figcaption {
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+.source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.source-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

@@ -21,35 +21,37 @@
     </nav>
 
     <main>
-        <section>
-            <h2>Project Overview</h2>
-            <div class="about-content">
-                <p>
-                    Inspired by <a href="https://x.com/karpathy/status/2031137476438548874?lang=en">Karpathy's autoresearch</a>, this project uses AI agents to automate feature engineering for machine learning. It was used in an in-class Kaggle competition on house price prediction with the Ames Housing Dataset.
-                </p>
-
-                <img src="./Photos/Figure_1.png" alt="Autoresearcher Progress Graph" class="project-image">
-                
-                <h3 style="margin-top: 20px;">Key Achievements</h3>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li>Achieved 7th place out of approximately 100 participants.</li>
-                    <li>Automated the discovery of complex interactions like "Age-Adjusted Foundation Premium" and "Roof-Exterior Premium".</li>
-                </ul>
-
-                <h3 style="margin-top: 20px;">How It Works</h3>
-                <p>
-                    The system uses an LLM-based agent with Aider to analyse model performance, propose new features, implement them in the preprocessing pipeline and evaluate the results through cross-validation. This process supports rapid experimentation and can reveal useful features that a human might overlook.
-                </p>
-                <h3 style="margin-top: 30px;">Technical Stack</h3>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>AiderChat</strong> ran independently for several hours without human intervention.</li>
-                    <li><strong>OpenAI o3-mini</strong> generated code changes through the OpenAI API.</li>
-                    <li><strong>Code validation</strong> involved training an AutoGluon model for five minutes after each proposed change. Changes that improved RMSE were kept, and the others were discarded.</li>
-                </ul>
-
-                <div style="margin-top: 30px;">
-                    <a href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini" class="github-btn" target="_blank">View on GitHub</a>
-                </div>
+        <section class="case-study">
+            <h2>The problem</h2>
+            <p>Feature engineering for house price prediction involves many small experiments. I adapted an autonomous research loop inspired by <a href="https://x.com/karpathy/status/2031137476438548874?lang=en">Karpathy's autoresearch</a> to propose, evaluate and retain changes to preprocessing.</p>
+            <dl class="project-facts">
+                <div><dt>Class competition result</dt><dd>7th / ~100</dd></div>
+                <div><dt>Logged internal RMSE</dt><dd><span>21,672</span> → <span>19,438</span></dd></div>
+                <div><dt>Change in that logged run</dt><dd>10.3% lower</dd></div>
+            </dl>
+            <p class="case-note">The RMSE figures are exploratory internal scores. The current evaluator calculates target-based encodings before cross-validation, which can leak validation targets into features. The reduction needs confirmation with preprocessing fitted independently inside each fold.</p>
+            <h2>My contribution</h2>
+            <p>I built an experiment driver around Aider and OpenAI o3-mini. The agent edits <code>preprocess.py</code>, while the evaluator stays outside its editable scope. The driver runs AutoGluon, records proposed changes and uses Git to keep improvements or roll back failed experiments.</p>
+            <h2>Decisions and trade-offs</h2>
+            <ul>
+                <li><strong>Constrain what the agent can edit.</strong> Keeping the evaluator fixed gives each proposed feature change the same evaluation entry point.</li>
+                <li><strong>Use a fixed training budget.</strong> The current evaluator sets a 200-second AutoGluon budget per candidate and calculates metrics from out-of-fold predictions.</li>
+                <li><strong>Keep the experiment history.</strong> Successful changes and failed proposals are logged so the search can be reviewed and ineffective ideas can be avoided.</li>
+            </ul>
+            <h2>Results and validation</h2>
+            <p>The competition submission placed 7th among approximately 100 participants. Separately, the first sequence in the success log records an internal RMSE change from 21,671.61 to 19,437.90, a reduction of 10.3%.</p>
+            <p>Accepted proposals included interactions involving foundation age, roof and exterior materials, and heating efficiency. These logged changes describe the experiment search. The competition placing and internal RMSE are separate results.</p>
+            <figure class="case-figure">
+                <img src="Photos/Figure_1.png" alt="An exploratory experiment history showing accepted and failed feature changes" class="project-image">
+                <figcaption>An exploratory run showing accepted and discarded feature changes. The numerical summary above uses the first sequence in the linked success log.</figcaption>
+            </figure>
+            <p>The next validation step is to fit target encodings within training folds and evaluate the selected preprocessing on an untouched holdout set.</p>
+            <div class="source-links">
+                <a href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini">Repository</a>
+                <a href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini/blob/main/driver.py">Experiment driver</a>
+                <a href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini/blob/main/exito.txt">Recorded improvements</a>
+                <a href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini/blob/main/evaluate.py">Evaluator</a>
+                <a href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini/blob/main/preprocess.py">Preprocessing</a>
             </div>
         </section>
     </main>

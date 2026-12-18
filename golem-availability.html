@@ -21,27 +21,27 @@
     </nav>
 
     <main>
-        <section>
-            <h2>Project Overview</h2>
-            <div class="about-content">
-                <p>
-                    A Python scraper that checks seat availability at Golem Cinema in Madrid and identifies screenings with the fewest booked seats.
-                </p>
-                
-                <img src="./Photos/captura.png" alt="Cinema Dashboard" class="project-image">
-
-                <h3 style="margin-top: 20px;">How It Works</h3>
-                <p>
-                    The scraper collects the day's screenings and seat availability data from the cinema's website. It then displays the seating layout and availability for the selected screening.
-                </p>
-                <h3 style="margin-top: 30px;">Technical Stack</h3>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li>The scraper uses <strong>Playwright for Python</strong> to read the cinema's website.</li>
-                </ul>
-
-                <div style="margin-top: 30px;">
-                    <a href="https://github.com/sergiomanr/golem-seat-availability" class="github-btn" target="_blank">View on GitHub</a>
-                </div>
+        <section class="case-study">
+            <h2>The problem</h2>
+            <p>Comparing cinema screenings means opening individual ticket pages and checking their seat maps. I built a scraper and dashboard to bring that information into one view for Golem Cinema in Madrid.</p>
+            <h2>My contribution</h2>
+            <p>I used Playwright to collect films, screening times and seating data, then saved the results as JSON for a local dashboard. The interface links each seating view to a film, room and screening time.</p>
+            <h2>Decisions and trade-offs</h2>
+            <ul>
+                <li><strong>Read the rendered ticket pages.</strong> Browser automation exposes the seat states used by the booking interface.</li>
+                <li><strong>Keep seat states separate.</strong> Available, occupied and reserved seats are recorded in separate groups.</li>
+                <li><strong>Save a snapshot for the dashboard.</strong> Collection and display are separate, so the interface can render the saved seating data locally.</li>
+            </ul>
+            <h2>Results and validation</h2>
+            <p>The result is a dashboard for comparing screenings and inspecting their seating availability. Running the crawler collects a new snapshot and starts the local dashboard.</p>
+            <p class="case-note">The snapshot reflects the ticket pages at collection time and can become stale as bookings change. The scraper also depends on the provider's page structure. Seat counts and states can be checked against the selected screening's ticket page.</p>
+            <figure class="case-figure">
+                <img src="Photos/captura.png" alt="Golem Cinema dashboard showing films, screenings and seat availability" class="project-image">
+                <figcaption>The local dashboard presents the collected screening and seating data.</figcaption>
+            </figure>
+            <div class="source-links">
+                <a href="https://github.com/sergiomanr/golem-seat-availability">Repository and setup</a>
+                <a href="https://github.com/sergiomanr/golem-seat-availability/blob/main/crawler.py">Crawler</a>
             </div>
         </section>
     </main>

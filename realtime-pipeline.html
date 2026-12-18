@@ -21,61 +21,38 @@
     </nav>
 
     <main>
-        <section>
-            <h2>Project Overview</h2>
-            <div class="about-content">
-                <p>
-                    An end-to-end data pipeline implementing a <strong>Medallion Architecture</strong> (Bronze, Silver, Gold layers) using PySpark, Delta Lake, and MinIO (S3-compatible storage). The pipeline supports real-time event streaming via Kafka (Redpanda), orchestrated by Apache Airflow, with aggregated business metrics exported to a PostgreSQL database for reporting and visualized via Grafana and a client-side analytics dashboard.
-                </p>
-
-                <h3 style="margin-top: 30px;">Architecture</h3>
-                <img src="./Photos/lakehouse_architecture.png" alt="Lakehouse medallion architecture diagram" class="project-image">
-
-                <h3 style="margin-top: 30px;">Key Features</h3>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>Medallion Lakehouse Pattern:</strong> Progressive data processing stages: raw JSON events in Bronze, cleaned schema-enforced Delta Lake tables in Silver, and daily aggregated business KPIs in Gold.</li>
-                    <li><strong>Kafka / Redpanda Event Streaming</strong> simulates real-time ingestion. A producer publishes JSON ride records to a Redpanda topic, and a consumer aggregates them into gzip-compressed batches, writing to the Bronze layer with manual offset commits.</li>
-                    <li><strong>PostgreSQL and Grafana</strong> support reporting. Daily metrics from the Gold Delta Lake table are exported to PostgreSQL for SQL queries and visualisation in Grafana.</li>
-                    <li><strong>Incremental Streaming Pipeline:</strong> PySpark Structured Streaming with checkpoints for incremental updates from the Bronze path to the Silver Delta Lake table using the <code>availableNow=True</code> trigger.</li>
-                    <li><strong>Containerized Local Stack:</strong> A unified Docker Compose environment comprising Redpanda, Redpanda Console UI, MinIO storage, PostgreSQL, and Grafana.</li>
-                    <li><strong>Modern Python Tooling:</strong> Dependency management and execution handled via <code>uv</code> and <code>pyproject.toml</code>.</li>
-                    <li><strong>Airflow Orchestration:</strong> A DAG schedules and coordinates pipeline task dependencies at regular intervals.</li>
-                </ul>
-
-                <h3 style="margin-top: 30px;">Pipeline Flow</h3>
-                <p>
-                    The pipeline downloads NYC taxi trip data from Hugging Face, streams it through Kafka/Redpanda and stores compressed JSON Lines files in the Bronze layer. Structured Streaming cleans and validates the data into Silver-layer Delta Lake tables. Gold-layer aggregates include revenue, rides, distance and active drivers. These metrics are exported to PostgreSQL and displayed in a responsive analytics dashboard and Grafana.
-                </p>
-
-                <h3 style="margin-top: 30px;">Airflow DAG Topology</h3>
-                <p style="font-size: 16px; color: var(--muted-color); margin-bottom: 10px;">Task dependencies orchestrated by Airflow</p>
-                <pre style="background: var(--hover-color); padding: 20px; border: 1px solid var(--rule); font-size: 14px; line-height: 1.8; overflow-x: auto;">  [ingest_bronze_layer]
-           │
-           ▼
-  [process_silver_layer]
-           │
-           ▼
-  [compute_gold_aggregations]
-           │
-     ┌─────┼──────────────────────┐
-     ▼     ▼                      ▼
-[read_gold] [export_dashboard] [export_postgres]</pre>
-
-                <h3 style="margin-top: 30px;">Technical Stack</h3>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>Engine:</strong> PySpark with Delta Lake for lakehouse storage.</li>
-                    <li><strong>Event Broker:</strong> Redpanda / Apache Kafka for real-time event streaming.</li>
-                    <li><strong>Cloud Storage:</strong> AWS S3 or local MinIO (S3-compatible).</li>
-                    <li><strong>Relational Database:</strong> PostgreSQL for structured reporting.</li>
-                    <li><strong>Grafana and Chart.js</strong> provide dashboards for real-time metrics.</li>
-                    <li><strong>Orchestration:</strong> Apache Airflow 2.8+ for DAG scheduling and dependency management.</li>
-                    <li><strong>Modern Tooling:</strong> <code>uv</code> for package/dependency management.</li>
-                    <li><strong>Containerization:</strong> Docker Compose for the full local infrastructure stack.</li>
-                </ul>
-
-                <div style="margin-top: 30px;">
-                    <a href="https://github.com/sergiomanr/Real-time-processing-pipeline" class="github-btn" target="_blank">View on GitHub</a>
-                </div>
+        <section class="case-study">
+            <h2>The problem</h2>
+            <p>Raw taxi-trip events need cleaning and aggregation before they can support reporting. I built a local lakehouse that connects streamed ingestion, incremental processing and dashboards in one workflow.</p>
+            <dl class="project-facts">
+                <div><dt>Data organisation</dt><dd>3 layers</dd></div>
+                <div><dt>Daily aggregates</dt><dd>4 KPIs</dd></div>
+                <div><dt>Reporting output</dt><dd>SQL + charts</dd></div>
+            </dl>
+            <h2>My contribution</h2>
+            <p>I connected a taxi-data producer and Kafka consumer to MinIO storage, implemented the Bronze-to-Silver transformations and Gold aggregations, and added PostgreSQL and dashboard exports. An Airflow DAG coordinates the processing jobs, with the supporting services defined in Docker Compose.</p>
+            <figure class="case-figure">
+                <img src="Photos/lakehouse_architecture.png" alt="Taxi events flowing through Bronze, Silver and Gold layers to PostgreSQL and dashboards" class="project-image">
+                <figcaption>The implemented path from raw events to analytical outputs.</figcaption>
+            </figure>
+            <h2>Decisions and trade-offs</h2>
+            <ul>
+                <li><strong>Keep raw events in Bronze.</strong> Preserving the original input makes it possible to revisit transformations without fetching the source again.</li>
+                <li><strong>Commit offsets after storage succeeds.</strong> The consumer retains failed batches for retry. This prioritises recoverability and can lead to duplicate delivery, which needs downstream handling.</li>
+                <li><strong>Use checkpoints for incremental processing.</strong> Silver jobs cast types, filter records without a ride ID and append to Delta Lake with a saved checkpoint.</li>
+                <li><strong>Separate ingestion from reporting.</strong> Kafka ingestion is continuous, while Airflow schedules Spark jobs using <code>availableNow=True</code>. Dashboard freshness depends on that processing schedule.</li>
+            </ul>
+            <h2>Results and validation</h2>
+            <p>The implemented pipeline produces daily revenue, completed-ride counts, average distance and active-driver estimates. The Gold tables feed PostgreSQL, Grafana and a client-side analytics dashboard.</p>
+            <p>The repository includes <code>read_gold_metrics.py</code> for inspecting the aggregates. Those values can be compared with the PostgreSQL export and dashboard feed for the same dates.</p>
+            <p class="case-note">This is a containerised local project. Throughput and end-to-end latency benchmarks are not included in this case study.</p>
+            <h2>Implementation</h2>
+            <p>PySpark and Delta Lake handle transformations and storage, Redpanda provides Kafka-compatible ingestion, and Airflow coordinates the jobs. MinIO, PostgreSQL and Grafana complete the local stack.</p>
+            <div class="source-links">
+                <a href="https://github.com/sergiomanr/Real-time-processing-pipeline">Repository and setup</a>
+                <a href="https://github.com/sergiomanr/Real-time-processing-pipeline/blob/main/src/kafka_consumer.py">Consumer and retries</a>
+                <a href="https://github.com/sergiomanr/Real-time-processing-pipeline/blob/main/src/process_bronze_to_silver.py">Incremental processing</a>
+                <a href="https://github.com/sergiomanr/Real-time-processing-pipeline/blob/main/src/export_to_postgres.py">PostgreSQL export</a>
             </div>
         </section>
     </main>

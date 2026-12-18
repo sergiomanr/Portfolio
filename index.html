@@ -52,53 +52,55 @@
     </nav>
 
     <main>
-        <section id="work">
-            <h2>Projects</h2>
-            
-            <div class="project">
-                <a href="rl-pendulum.html" class="project-card-link">
-                    <span class="project-title">Reinforcement Learning Pendulum Control</span>
-                    <span class="project-description">An interactive browser simulation of double and triple pendulums on a cart, balanced in real time by a minGRU policy trained with PPO. Includes model selection, pause and reset controls. A four-link pendulum controller is in development.</span>
-                    <div class="tech-stack">Python, PyTorch, SymPy</div>
+        <section id="work" aria-labelledby="featured-title">
+            <h2 id="featured-title">Featured projects</h2>
+            <article class="project featured-project">
+                <a href="rl-pendulum.html#demo" class="project-card-link">
+                    <h3 class="project-title">Reinforcement Learning Pendulum Control</h3>
+                    <p class="project-description">I trained a pendulum-control policy and brought the physics and inference into the browser.</p>
+                    <span class="project-result">Live demo with two- and three-link models</span>
+                    <span class="tech-stack">Python · PyTorch · JavaScript</span>
+                    <span class="project-action">Try the demo →</span>
                 </a>
-                <!-- <a href="https://github.com/sergiomanr/rl" class="github-btn" target="_blank">GitHub Repository</a> -->
-            </div>
-
-            <div class="project">
+                <a class="project-code" href="https://github.com/sergiomanr/Portfolio/blob/main/rl-pendulum.js" aria-label="View pendulum browser code on GitHub">Browser code ↗</a>
+            </article>
+            <article class="project featured-project">
                 <a href="realtime-pipeline.html" class="project-card-link">
-                    <span class="project-title">Real-Time Processing Pipeline</span>
-                    <span class="project-description">An end-to-end data lakehouse with a medallion architecture (Bronze, Silver, Gold), Kafka streaming, PySpark, Delta Lake and Airflow orchestration, with PostgreSQL exports and Grafana dashboards.</span>
-                    <div class="tech-stack">PySpark, Delta Lake, Kafka / Redpanda, Airflow, PostgreSQL, Grafana, Docker, uv</div>
+                    <h3 class="project-title">Real-Time Processing Pipeline</h3>
+                    <p class="project-description">I built a pipeline that turns streamed taxi-trip events into queryable daily metrics.</p>
+                    <span class="project-result">Bronze → Silver → Gold → PostgreSQL</span>
+                    <span class="tech-stack">PySpark · Kafka · Delta Lake</span>
+                    <span class="project-action">Read the case study →</span>
                 </a>
-                <a href="https://github.com/sergiomanr/Real-time-processing-pipeline" class="github-btn" target="_blank">GitHub Repository</a>
-            </div>
-
-            <div class="project">
+                <a class="project-code" href="https://github.com/sergiomanr/Real-time-processing-pipeline" aria-label="View pipeline repository on GitHub">GitHub ↗</a>
+            </article>
+            <article class="project featured-project">
                 <a href="autoresearcher.html" class="project-card-link">
-                    <span class="project-title">Autoresearcher</span>
-                    <span class="project-description">An application of Karpathy's autoresearch approach to an in-class Kaggle competition on house price prediction with the Ames Housing Dataset. Ranked 7th out of approximately 100 participants.</span>
-                    <div class="tech-stack">Python, AiderChat, OpenAI API, BeautifulSoup</div>
+                    <h3 class="project-title">Autoresearcher</h3>
+                    <p class="project-description">I automated feature-engineering experiments for house price prediction.</p>
+                    <span class="project-result">7th place among approximately 100 participants</span>
+                    <span class="tech-stack">Python · Aider · AutoGluon</span>
+                    <span class="project-action">Read the case study →</span>
                 </a>
-                <a href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini" class="github-btn" target="_blank">GitHub Repository</a>
-            </div>
-
-            <div class="project">
+                <a class="project-code" href="https://github.com/sergiomanr/Autoresearcher-v3-gpto-mini" aria-label="View Autoresearcher repository on GitHub">GitHub ↗</a>
+            </article>
+        </section>
+        <section id="other-projects" aria-labelledby="other-title">
+            <h2 id="other-title">Other projects</h2>
+            <article class="project project-compact">
                 <a href="weather-watcher.html" class="project-card-link">
-                    <span class="project-title">Weather Watcher (Street Style Madrid)</span>
-                    <span class="project-description">An analytics dashboard that analyses street fashion in Madrid using public traffic cameras and AI models to help users decide what to wear.</span>
-                    <div class="tech-stack">Python, Flask, Ultralytics YOLO, OpenAI GPT-4o, Leaflet</div>
+                    <h3 class="project-title">Weather Watcher</h3>
+                    <p class="project-description">Traffic camera images turned into clothing trends by district in Madrid.</p>
                 </a>
-                <a href="https://github.com/sergiomanr/Weather-watcher" class="github-btn" target="_blank">GitHub Repository</a>
-            </div>
-
-            <div class="project">
+                <a class="project-code" href="https://github.com/sergiomanr/Weather-watcher" aria-label="View Weather Watcher repository on GitHub">GitHub ↗</a>
+            </article>
+            <article class="project project-compact">
                 <a href="golem-availability.html" class="project-card-link">
-                    <span class="project-title">Cinema Availability</span>
-                    <span class="project-description">A web scraper that checks booked seats and availability for each of the day's screenings at Golem Cinema in Madrid.</span>
-                    <div class="tech-stack">Python, Playwright</div>
+                    <h3 class="project-title">Cinema Availability</h3>
+                    <p class="project-description">A seat-availability dashboard for finding quieter screenings at Golem Cinema.</p>
                 </a>
-                <a href="https://github.com/sergiomanr/golem-seat-availability" class="github-btn" target="_blank">GitHub Repository</a>
-            </div>
+                <a class="project-code" href="https://github.com/sergiomanr/golem-seat-availability" aria-label="View cinema repository on GitHub">GitHub ↗</a>
+            </article>
         </section>
     </main>
 

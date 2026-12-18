@@ -76,20 +76,17 @@
     </nav>
 
     <main>
-        <section>
-            <h2>Project Overview</h2>
-            <div class="about-content">
-                <p>
-                    This project runs deep reinforcement learning agents in real time to swing up and stabilise multi-link pendulums mounted on a cart. All inference runs in the browser using a custom JavaScript neural network runtime.
-                </p>
-                <p>
-                    A <strong>four-link pendulum controller</strong> is currently in training. Stabilising this more complex system remains an open challenge.
-                </p>
-
-                <h3 style="margin-top: 30px; margin-bottom: 15px;">Interactive Simulation</h3>
-                
-                <!-- Simulator Widget -->
-                <div class="interactive-demo" style="max-width: 100%; margin: 0 auto;">
+        <section class="case-study">
+            <h2>The problem</h2>
+            <p>Controlling a cart-mounted pendulum requires building swing-up momentum and then balancing the links. I explored this control problem with PPO-trained policies and built a browser demo to inspect their behaviour.</p>
+            <dl class="project-facts">
+                <div><dt>Models in the demo</dt><dd>2 and 3 links</dd></div>
+                <div><dt>Simulation time step</dt><dd>20 ms</dd></div>
+                <div><dt>Policy inference</dt><dd>In the browser</dd></div>
+            </dl>
+            <h2 id="demo">Try the live demo</h2>
+            <p>Choose a pendulum model, pause the simulation or reset the starting state.</p>
+            <div style="margin-top: 20px;"><div class="interactive-demo" style="max-width: 100%; margin: 0 auto;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-color);">
                         <div>
                             Score: <span id="scoreVal" style="font-family: monospace; font-size: 15px; color: var(--score-color); margin-right: 15px;">0.0</span>
@@ -122,21 +119,22 @@
                         </div>
                     </div>
 
-                </div>
-
-                <h3 style="margin-top: 30px;">How the Model Works</h3>
-                <p>
-                    At each 20 ms step, the agent observes the cart's position and velocity, together with the relative angle and angular velocity of every link. It then outputs a continuous force applied to the cart (±20 N). A minGRU recurrent layer gives the network memory across time steps to help build swing-up momentum before balancing.
-                </p>
-
-                <h3 style="margin-top: 30px;">Technical Stack</h3>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li>The policy was trained with <strong>Proximal Policy Optimization (PPO)</strong> and a recurrent minGRU actor-critic. The value network shares the recurrent trunk with the policy. Training uses GAE(λ) advantage estimates and a clipped surrogate objective. The training environment runs in MuJoCo with a continuous action space and a shaped cosine reward for each link.</li>
-                </ul>
-
-                <div style="margin-top: 30px;">
-                    <a href="https://github.com/sergiomanr/rl" class="github-btn" target="_blank">View on GitHub</a>
-                </div>
+                </div></div>
+            <h2>My contribution</h2>
+            <p>I worked on the pendulum training setup and implemented the browser-side physics and policy runtime. The website loads exported weights from binary files and evaluates the encoder, gated cell and actor in JavaScript.</p>
+            <h2>Decisions and trade-offs</h2>
+            <ul>
+                <li><strong>PPO and a gated policy architecture</strong> connect the training work to a compact inference implementation that can be inspected in the browser.</li>
+                <li><strong>Client-side physics and inference</strong> let the simulation run locally after the policy files load.</li>
+                <li><strong>A 20 ms integration step and short episodes</strong> make the demo easy to replay. Episodes reset after 200 steps or when the cart leaves the track.</li>
+            </ul>
+            <h2>Results and validation</h2>
+            <p>The delivered result is an interactive demo with two exported pendulum policies. The displayed score sums the simulation reward within each episode. The time step and episode length are configuration settings. Success across random starting states and measured inference latency require a separate benchmark.</p>
+            <p class="case-note">The current browser implementation resets the hidden state on each policy call. Matching and evaluating full recurrent inference is a remaining step. A four-link controller is also in development.</p>
+            <div class="source-links">
+                <a href="https://github.com/sergiomanr/Portfolio/blob/main/rl-pendulum.js">Simulation and controller</a>
+                <a href="https://github.com/sergiomanr/Portfolio/blob/main/nn.js">Policy runtime</a>
+                <a href="https://github.com/sergiomanr/Portfolio/blob/main/physics_equations.js">Physics equations</a>
             </div>
         </section>
     </main>

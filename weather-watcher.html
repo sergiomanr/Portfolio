@@ -21,56 +21,41 @@
     </nav>
 
     <main>
-        <section>
-            <h2>Project Overview</h2>
-            <div class="about-content">
-                <p>
-                    Weather Watcher is an analytics dashboard that uses public traffic cameras from the <a href="https://datos.madrid.es/dataset/?q=&sort=extras_dataset_downloads+asc">Portal de Datos Abiertos del Ayuntamiento de Madrid</a> to analyse what people are wearing on the streets of Madrid in near real time.
-                </p>
-
-                <h3 style="margin-top: 30px;">Dashboard Overview</h3>
-                <div class="gallery">
-                    <img src="./Photos/Captura de pantalla 2026-05-06 a las 11.28.49.png" alt="Dashboard Screenshot 2" class="project-image" >
-                </div>
-                <p>
-                    The dashboard provides a citywide overview and a breakdown by district.
-                </p>
-                <div class="gallery">
-                    <img src="./Photos/Captura de pantalla 2026-05-06 a las 11.28.16.png" alt="Dashboard Screenshot 1" class="project-image" >
-                </div>
-                <h3 style="margin-top: 30px;">Detection Process</h3>
-                <p style="font-size: 16px; color: var(--muted-color); margin-bottom: 10px;">Original camera feed used for analysis</p>
-                <img src="./Photos/camera_15314 copia.jpg" alt="Original Scene" class="project-image">
-                
-                <p style="font-size: 16px; color: var(--muted-color); margin-bottom: 10px;">YOLO crops used for classification</p>
-                <div class="gallery" style="grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));">
-                    <img src="./Photos/camera_15314-2 copia.jpg" alt="YOLO Crop 1" class="gallery-image" style="height: 150px; object-fit: contain;">
-                    <img src="./Photos/camera_15314-5 copia.jpg" alt="YOLO Crop 2" class="gallery-image" style="height: 150px; object-fit: contain;">
-                </div>
-
-                <h3 style="margin-top: 30px;">Other Examples</h3>
-                <div class="gallery" style="grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));">
-                    <img src="./Photos/camera_05309 copia.jpg" alt="Madrid Street Camera 1" class="gallery-image" style="height: 150px; object-fit: contain;">
-                    <img src="./Photos/camera_07315 copia.jpg" alt="Madrid Street Camera 2" class="gallery-image" style="height: 150px; object-fit: contain;">
-                    <img src="./Photos/camera_15316 copia.jpg" alt="Madrid Street Camera 3" class="gallery-image" style="height: 150px; object-fit: contain;">
-                </div>
-                
-                <h3 style="margin-top: 30px;">Technical Stack</h3>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>Ultralytics YOLO</strong> detects and locates people in camera images.</li>
-                    <li><strong>OpenAI GPT-4o</strong> classifies clothing and analyses trends.</li>
-                    <li><strong>Flask</strong> handles data orchestration and serves the API.</li>
-                    <li><strong>Leaflet</strong> displays Madrid's districts on an interactive map.</li>
-                </ul>
-
-                <h3 style="margin-top: 20px;">The Problem</h3>
-                <p>
-                    Weather forecasts alone do not show what people are actually wearing. Weather Watcher adds observations from street cameras to help users choose clothing for the conditions in Madrid.
-                </p>
-
-                <div style="margin-top: 30px;">
-                    <a href="https://github.com/sergiomanr/Weather-watcher" class="github-btn" target="_blank">View on GitHub</a>
-                </div>
+        <section class="case-study">
+            <h2>The problem</h2>
+            <p>Weather forecasts do not show what people are actually wearing. I built a pipeline that converts public traffic-camera images into clothing summaries for Madrid and its districts.</p>
+            <h2>My contribution</h2>
+            <p>I connected camera-image collection, YOLO person detection and a vision model for clothing classification. The results are stored as structured JSON, aggregated in a Flask API and displayed on a Leaflet map.</p>
+            <h2>Decisions and trade-offs</h2>
+            <ul>
+                <li><strong>Crop people before classifying clothing.</strong> This narrows the image content passed to the vision model and connects each classification to a visible crop.</li>
+                <li><strong>Store structured classifications.</strong> Clothing categories can be aggregated into citywide and district-level counts and percentages.</li>
+                <li><strong>Keep sample size visible.</strong> The API returns the number of people observed alongside clothing percentages, giving context to each summary.</li>
+            </ul>
+            <h2>Results and validation</h2>
+            <p>The delivered dashboard shows clothing categories, jacket and long-sleeve percentages, and a district breakdown. Original camera frames and person crops provide a way to inspect the detection stage.</p>
+            <p class="case-note">The percentages describe the camera sample. Camera placement, image quality and classification errors can affect the result. A labelled evaluation set is needed to report clothing-classification accuracy.</p>
+            <figure class="case-figure">
+                <img src="Photos/Captura de pantalla 2026-05-06 a las 11.28.49.png" alt="Clothing statistics in the Madrid dashboard" class="project-image">
+                <figcaption>The dashboard presents the clothing summaries collected by the pipeline.</figcaption>
+            </figure>
+            <figure class="case-figure">
+                <img src="Photos/Captura de pantalla 2026-05-06 a las 11.28.16.png" alt="Interactive district view of the Madrid clothing dashboard" class="project-image">
+                <figcaption>District-level exploration on the map.</figcaption>
+            </figure>
+            <h2>Inspect the detection stage</h2>
+            <figure class="case-figure">
+                <img src="Photos/camera_15314 copia.jpg" alt="Original traffic-camera frame used for person detection" class="project-image">
+                <figcaption>A source frame from a public traffic camera.</figcaption>
+            </figure>
+            <div class="gallery" style="grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));">
+                <img src="Photos/camera_15314-2 copia.jpg" alt="First person crop extracted from the source frame" class="gallery-image" style="object-fit: contain;">
+                <img src="Photos/camera_15314-5 copia.jpg" alt="Second person crop extracted from the source frame" class="gallery-image" style="object-fit: contain;">
+            </div>
+            <div class="source-links">
+                <a href="https://github.com/sergiomanr/Weather-watcher">Repository and setup</a>
+                <a href="https://github.com/sergiomanr/Weather-watcher/blob/main/app.py">Aggregation API</a>
+                <a href="https://github.com/sergiomanr/Weather-watcher/blob/main/clothing_analyzer.py">Clothing analysis</a>
             </div>
         </section>
     </main>
